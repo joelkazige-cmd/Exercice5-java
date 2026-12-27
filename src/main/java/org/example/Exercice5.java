@@ -15,5 +15,10 @@ public class Exercice5 {
             System.out.println("Erreur:"+ e.getMessage());
         }
         //    et afficher e.getMessage()
+        try {
+            Produit sucre = new Produit("Sucre", -2);
+        }catch (IllegalArgumentException e){
+            System.out.println("Erreur:"+ e.getMessage());
+        }
     }
 }

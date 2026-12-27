@@ -5,6 +5,9 @@ public class Produit {
     private int quantite;
 
     public Produit(String nom, int quantite) {
+        if (quantite<0){
+            throw new IllegalArgumentException("Quantité invalide : " + quantite);
+        }
         this.nom = nom;
         this.quantite = quantite;
     }
@@ -19,4 +22,5 @@ public class Produit {
         quantite = quantite - nombre;
     }
 }
+
 
