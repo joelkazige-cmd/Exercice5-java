@@ -1,5 +1,6 @@
 package org.example;
-
+import java.util.ArrayList;
+import java.util.List;
 public class Exercice5 {
     public static void main(String[] args){
         // 1. créer un produit "Savon" avec un stock de 10
@@ -20,5 +21,15 @@ public class Exercice5 {
         }catch (IllegalArgumentException e){
             System.out.println("Erreur:"+ e.getMessage());
         }
+        Produit huile = new Produit("Huile", 5,4.0);
+        List<Produit> produits = new ArrayList<>();
+        produits.add(savon);
+        produits.add(huile);
+        double total= 0;
+        for (Produit p : produits) {
+            total+= p.getQuantite()* p.getPrix();
+            System.out.println("Liste: " + p.getNom() + ":" + p.getQuantite()+":"+total);
+        }
+        System.out.println("Total:" +total);
     }
 }
